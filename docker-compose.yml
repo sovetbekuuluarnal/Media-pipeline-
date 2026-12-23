@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: arnal_smm_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-smm}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-smm_password}
+      POSTGRES_DB: ${POSTGRES_DB:-smm}
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - arnal_smm_pgdata:/var/lib/postgresql/data
+      - ./sql/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-smm} -d ${POSTGRES_DB:-smm}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  arnal_smm_pgdata:
