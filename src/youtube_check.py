@@ -77,6 +77,8 @@ def main():
     print(f"API отдал: {threads} комментариев + {replies} ответов = {threads + replies}")
     if page_token:
         print(f"(остановились на {MAX_PAGES} страницах, дальше есть ещё)")
+    print(f"Дата:    {video['snippet']['publishedAt'][:10]}")
+    print(f"Просмотров: {video['statistics'].get('viewCount', 'скрыто')}, лайков: {video['statistics'].get('likeCount', 'скрыто')}")
     print(f"Поля комментария: {', '.join(sorted(fields))}")
     print(f"Потрачено квоты: {quota} из 10 000 единиц в день")
 
